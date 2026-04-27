@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+  <title>Para mi bailarina 💖</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Nunito:wght@300;400;600;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <div id="cursor-heart">💖</div>
+  <canvas id="petals-canvas"></canvas>
+  <button id="music-btn" title="Música">🎵</button>
+  <audio id="bg-music" loop><source src="music.mp3" type="audio/mpeg"/></audio>
+
+  <!-- ══════════════════════ BIENVENIDA ══════════════════════ -->
+  <section id="welcome-screen">
+    <div class="welcome-orb orb1"></div>
+    <div class="welcome-orb orb2"></div>
+    <div class="welcome-orb orb3"></div>
+    <div class="floating-hearts-bg" aria-hidden="true"></div>
+    <div class="welcome-inner">
+      <p class="welcome-subtitle">Un regalo especial para ti</p>
+      <h1 class="welcome-title">Para mi bailarina</h1>
+      <div class="welcome-heart-icon">💖</div>
+      <p class="welcome-desc">Cada paso que das me roba el aliento.<br>Este espacio fue creado solo para ti.</p>
+      <button class="btn-open" id="open-gift-btn">
+        <span>Abrir mi regalo</span> <span class="btn-icon">💌</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ══════════════════════ MAIN ══════════════════════ -->
+  <main id="main-content" class="hidden">
+
+    <nav class="top-nav">
+      <span class="nav-brand">Para mi bailarina 💖</span>
+      <button class="nav-toggle" id="nav-toggle">☰</button>
+      <div class="nav-links" id="nav-links">
+        <a href="#book-section">📖 Libro</a>
+        <a href="#stars-section">✨ Frases</a>
+        <a href="#letter-section">💌 Carta</a>
+        <a href="#game-section">💝 Juego</a>
+        <a href="#gallery-section">🖼 Galería</a>
+        <a href="#final-section">💖 Final</a>
+      </div>
+    </nav>
+
+    <!-- ── SECCIÓN 2: LIBRO ── -->
+    <section id="book-section" class="page-section">
+      <div class="section-header">
+        <span class="section-tag">Páginas de amor</span>
+        <h2>Nuestro Libro</h2>
+        <p>Desliza y descubre lo que siento</p>
+      </div>
+      <div class="book-container">
+        <div class="book" id="book">
+          <div class="book-page active-page">
+            <div class="page-inner pi-1">
+              <div class="page-deco">🌸</div>
+              <!-- MENSAJE 1: cambia el texto aquí -->
+              <p class="page-quote">"Eres la melodía más bonita de mi vida."</p>
+              <p class="page-sign">— para ti, siempre 💖</p>
+            </div>
+          </div>
+          <div class="book-page">
+            <div class="page-inner pi-2">
+              <div class="page-deco">🩰</div>
+              <!-- MENSAJE 2 -->
+              <p class="page-quote">"Cada vez que bailas, haces que el mundo se vea más hermoso."</p>
+              <p class="page-sign">— tu mayor admirador 💕</p>
+            </div>
+          </div>
+          <div class="book-page">
+            <div class="page-inner pi-3">
+              <div class="page-deco">✨</div>
+              <!-- MENSAJE 3 -->
+              <p class="page-quote">"Tus pasos iluminan mi corazón."</p>
+              <p class="page-sign">— con todo mi amor 🌹</p>
+            </div>
+          </div>
+          <div class="book-page">
+            <div class="page-inner pi-4">
+              <div class="page-deco">🎵</div>
+              <!-- MENSAJE 4 -->
+              <p class="page-quote">"Si fueras canción, serías mi favorita."</p>
+              <p class="page-sign">— en repeat, para siempre 💿</p>
+            </div>
+          </div>
+          <div class="book-page">
+            <div class="page-inner pi-5">
+              <div class="page-deco">🌙</div>
+              <!-- MENSAJE 5 -->
+              <p class="page-quote">"Contigo todo se siente especial."</p>
+              <p class="page-sign">— hasta las estrellas y de regreso 🌟</p>
+            </div>
+          </div>
+        </div>
+        <div class="book-controls">
+          <button class="btn-page" id="prev-page" disabled>‹</button>
+          <div class="book-dots" id="book-dots"></div>
+          <button class="btn-page" id="next-page">›</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SECCIÓN 3: FRASES (BTS sutil, sin mencionar el nombre) ── -->
+    <section id="stars-section" class="page-section">
+      <div class="section-header light">
+        <span class="section-tag light-tag">Solo para ti</span>
+        <h2>Palabras que te describen</h2>
+        <p>Toca cada frase y déjate sentir</p>
+      </div>
+      <div class="stars-grid">
+        <!-- data-phrase = lo que aparece en el popup al tocar -->
+        <div class="star-card" data-phrase="Eres mi universo entero 🌌">
+          <span class="star-icon">🌌</span>
+          <p class="star-text">"You are my universe."</p>
+        </div>
+        <div class="star-card" data-phrase="Te quiero tanto como el morado — infinito 💜">
+          <span class="star-icon">💜</span>
+          <p class="star-text">"Borahae 💜"</p>
+        </div>
+        <div class="star-card" data-phrase="Ámate, porque mereces todo lo mejor del mundo 🌸">
+          <span class="star-icon">🌸</span>
+          <p class="star-text">"Love yourself."</p>
+        </div>
+        <div class="star-card" data-phrase="Ni las estrellas brillan tanto como tú ✨">
+          <span class="star-icon">⭐</span>
+          <p class="star-text">"Even stars shine less than you."</p>
+        </div>
+      </div>
+      <div id="star-popup" class="star-popup hidden">
+        <div class="star-popup-inner">
+          <span id="star-popup-text"></span>
+          <button id="star-popup-close">✕</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SECCIÓN 4: CARTA ── -->
+    <section id="letter-section" class="page-section">
+      <div class="section-header">
+        <span class="section-tag">Solo para tus ojos</span>
+        <h2>Carta Secreta</h2>
+        <p>Toca el sobre para abrirlo</p>
+      </div>
+      <div class="envelope-wrapper">
+        <div class="envelope" id="envelope">
+          <div class="envelope-flap"></div>
+          <div class="envelope-body">
+            <span class="envelope-seal">💌</span>
+          </div>
+          <span class="envelope-hint">Tócame</span>
+        </div>
+        <div class="letter" id="letter">
+          <div class="letter-top">
+            <span class="letter-flowers">🌸 🌸 🌸</span>
+            <h3>Para ti, mi bailarina</h3>
+          </div>
+          <div class="letter-body">
+            <p>Hay palabras que rondan mi mente desde hace mucho tiempo, palabras que nunca he sabido cómo decirte. Hoy, con este pequeño espacio digital, intento hacerlo.</p>
+            <p>Desde el primer momento en que te vi bailar, algo cambió en mí. No sé si fue la forma en que tus ojos brillan cuando escuchas la música, o la manera en que el mundo parece detenerse cuando te mueves.</p>
+            <p>Me gusta la persona que eres: apasionada, libre, hermosa. Me gusta cómo te dedicas a lo que amas, cómo bailas como si no hubiera nada más en el mundo.</p>
+            <p>Si pudiera regalarte algo, sería el tiempo. Tiempo para bailar, tiempo para soñar, y ojalá, tiempo para conocernos un poco más.</p>
+            <p>No sé qué nos depare el futuro, pero sí sé esto: eres alguien muy especial, y me alegra mucho que existas.</p>
+            <p class="letter-sign">Con todo mi cariño,<br>
+              <!-- CAMBIA ESTE NOMBRE POR EL TUYO -->
+              <em>Alguien que te admira muchísimo 💖</em>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SECCIÓN 5: JUEGO ── -->
+    <section id="game-section" class="page-section">
+      <div class="section-header">
+        <span class="section-tag">Mini juego</span>
+        <h2>Encuentra el Corazón</h2>
+        <p>Uno de estos corazones es el especial 💖</p>
+      </div>
+      <div class="game-area" id="game-area"></div>
+      <div id="game-win" class="game-win hidden">
+        <div class="game-win-card">
+          <span class="win-emoji">💖</span>
+          <p>"Ganaste mi corazón desde hace tiempo 💖"</p>
+          <button id="game-reset" class="btn-open" style="margin-top:18px">
+            <span>Jugar de nuevo</span><span class="btn-icon">🔄</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SECCIÓN 6: GALERÍA ── -->
+    <section id="gallery-section" class="page-section">
+      <div class="section-header">
+        <span class="section-tag">Momentos</span>
+        <h2>Galería de Recuerdos</h2>
+        <p>Toca cada imagen para verla</p>
+      </div>
+      <div class="gallery-grid">
+        <!--
+          PON TUS IMÁGENES EN LA CARPETA img/
+          dancer.jpg  → bailarina silueta    (unsplash: "dancer silhouette pink")
+          flowers.jpg → flores rosas         (unsplash: "pink roses bouquet")
+          stars.jpg   → pareja estrellas     (unsplash: "couple starry night")
+          heart.jpg   → corazón bokeh        (unsplash: "glowing heart pink")
+          concert.jpg → luces moradas        (unsplash: "purple concert lights")
+        -->
+        <div class="gallery-item" data-caption="Tu pasión que me enamora 🩰">
+          <img src="img/dancer.jpg" alt="Bailarina" loading="lazy" onerror="this.src='https://placehold.co/400x300/f9a8d4/6d1e4a?text=🩰'"/>
+          <div class="gallery-caption">Tu pasión que me enamora 🩰</div>
+        </div>
+        <div class="gallery-item" data-caption="Tan hermosa como tú 🌸">
+          <img src="img/flowers.jpg" alt="Flores" loading="lazy" onerror="this.src='https://placehold.co/400x300/fda4af/6d1e4a?text=🌸'"/>
+          <div class="gallery-caption">Tan hermosa como tú 🌸</div>
+        </div>
+        <div class="gallery-item" data-caption="Contigo, bajo las estrellas 🌙">
+          <img src="img/stars.jpg" alt="Estrellas" loading="lazy" onerror="this.src='https://placehold.co/400x300/a78bfa/ffffff?text=🌙'"/>
+          <div class="gallery-caption">Contigo, bajo las estrellas 🌙</div>
+        </div>
+        <div class="gallery-item" data-caption="Así late mi corazón por ti 💖">
+          <img src="img/heart.jpg" alt="Corazón" loading="lazy" onerror="this.src='https://placehold.co/400x300/fb7185/ffffff?text=💖'"/>
+          <div class="gallery-caption">Así late mi corazón por ti 💖</div>
+        </div>
+        <div class="gallery-item" data-caption="Tus noches favoritas 💜">
+          <img src="img/concert.jpg" alt="Concierto" loading="lazy" onerror="this.src='https://placehold.co/400x300/7c3aed/ffffff?text=💜'"/>
+          <div class="gallery-caption">Tus noches favoritas 💜</div>
+        </div>
+      </div>
+      <div id="lightbox" class="lightbox hidden">
+        <button id="lightbox-close">✕</button>
+        <img id="lightbox-img" src="" alt=""/>
+        <p id="lightbox-caption"></p>
+      </div>
+    </section>
+
+    <!-- ── SECCIÓN 7: FINAL ── -->
+    <section id="final-section" class="page-section">
+      <div class="final-inner">
+        <div class="final-deco">💖 ✨ 💖</div>
+        <h2 class="final-title">¿Sabes cuánto me gustas?</h2>
+        <p class="final-sub">Toca el botón y descúbrelo…</p>
+        <button class="btn-open btn-final-open" id="final-btn">
+          <span>Descúbrelo</span><span class="btn-icon">💖</span>
+        </button>
+        <div id="final-answer" class="final-answer hidden">
+          <p class="final-reveal">"Más de lo que las palabras pueden explicar 💖"</p>
+          <div class="final-hearts">💖 💕 💖 💕 💖</div>
+        </div>
+        <p class="final-footer">Hecho con todo mi amor · Para mi bailarina 💖</p>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="java/java.js"></script>
+</body>
+</html>
